@@ -1,0 +1,5 @@
+# rsync 排除清单：这些路径不进 Git，由资产包提供（见 CLOUDY.md）。
+# 改这里必须同步 CLOUDY.md 与 BUILD.md。
+/unreal/Blocks/Content/
+/unreal/Blocks/Plugins/*/Content/
+/core_sim/src/sensors/resnet18v2/*.onnx

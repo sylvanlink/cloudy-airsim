@@ -1,0 +1,15 @@
+# 构建期依赖锁定（Project AirSim v1.1.0 的 FetchContent / ExternalProject）
+# 列：name  kind  url  ref  commit  hash  note
+# kind = git / url；commit 取 tag 指向的提交（annotated tag 取 peeled commit）。
+# hash 只在上游固定时记录；`-` 表示上游未固定，靠 commit + 归档校验。
+onnxruntime	url	https://github.com/microsoft/onnxruntime/releases/download/v1.12.1/onnxruntime-linux-x64-gpu-1.12.1.tgz	v1.12.1	-	md5:27adfa51648d2713608f35c3c6957a4f	CMakeLists.txt 固定；Linux x64 GPU；缓存 scripts/fetch-deps.sh
+nlohmann-json	url	https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp	v3.11.3	-	-	单头文件
+jsbsim	git	https://github.com/JSBSim-Team/jsbsim	v1.1.12	133fcff53ae15abcbbbd4d06390e1b59ab76e5c6	-	ExternalProject；上游强校验 tag
+nng	git	https://github.com/nanomsg/nng.git	v1.11	84aa701f42968bf536141a24e826da66963b571a	-	ExternalProject
+assimp	git	https://github.com/assimp/assimp.git	v5.2.5	9519a62dd20799c5493c638d1ef5a6f484e5faf1	-	ExternalProject
+msgpack-c	git	https://github.com/msgpack/msgpack-c.git	cpp-6.1.0	8c602e8579c7e7d65d6f9c6703c9699db3fb0488	-	FetchContent
+eigen	git	https://github.com/eigen-mirror/eigen.git	3.4.0	3147391d946bb4b6c68edd901f2add6ac1f31f8c	-	FetchContent；系统已有时跳过
+googletest	git	https://github.com/google/googletest.git	release-1.12.1	58d77fa8070e8cec2dc1ed015d66b454c8d78850	-	FetchContent
+tinygltf	git	https://github.com/syoyo/tinygltf.git	v2.6.3	63e7f119ba96eca64e1acc102c35686519f818f8	-	FetchContent
+zlib	git	https://github.com/madler/zlib.git	v1.3.1	925af44f3cde53c6b076611c297850091b5dc7bb	-	ExternalProject；ONNX Runtime 依赖
+openssl	git	https://github.com/openssl/openssl.git	openssl-3.1.1	df47a9e5fd5c8610c0ea43d7429e93b156a8189c	-	ExternalProject；Linux 静态库
